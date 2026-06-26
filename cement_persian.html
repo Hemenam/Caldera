@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>سیمان کالدرا — افق‌های پایدار</title>
+    <meta
+      name="description"
+      content="چسباننده‌های سیمانی کم‌کربن برای زیرساخت‌های سنگین، سازه‌های دریایی و قطعات پیش‌ساخته معماری."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ======================================================================
+       ۱. موتور پوسته و متغیرهای ساختاری صنعتی
+    ====================================================================== */
+      :root {
+        --graphite: #faf9f5; /* آلاباستر ماسه‌ای گرم */
+        --slab: #ffffff; /* پانل‌های سفید خالص */
+        --slab-2: #f3efe9; /* تنالیته سازه‌ای گرم و نرم */
+        --concrete: #5c5852; /* متن بدنه ذغالی تیره */
+        --limestone: #1e1d1a; /* عناوین پررنگ جوهری */
+        --kiln: #c84414; /* خاک رس تراکوتا اختصاصی */
+        --kiln-dim: #96300a;
+        --line: #e6e2d8; /* مرزهای تفکیک‌کننده نرم */
+        --overlay-tint: rgba(
+          200,
+          68,
+          20,
+          0.88
+        ); /* لایه تراکوتا منطبق با تکسچر تصویر image_cf5c20.jpg */
+        --overlay-text: #ffffff;
+
+        --display: "Vazirmatn", system-ui, sans-serif;
+        --body: "Vazirmatn", system-ui, sans-serif;
+        --mono: "Space Mono", ui-monospace, monospace;
+        --gutter: clamp(1.25rem, 5vw, 4.5rem);
+        --maxw: 1240px;
+        --ease-kinetic: cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      [data-theme="dark"] {
+        --graphite: #141311;
+        --slab: #1d1c19;
+        --slab-2: #262421;
+        --concrete: #a59f96;
+        --limestone: #ebe7df;
+        --kiln: #e15a2b;
+        --kiln-dim: #b8451f;
+        --line: #2f2d29;
+        --overlay-tint: rgba(29, 28, 25, 0.94);
+        --overlay-text: #ebe7df;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--graphite);
+        color: var(--concrete);
+        font-family: var(--body);
+        font-size: 1.0625rem;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        transition:
+          background 0.4s var(--ease-kinetic),
+          color 0.4s var(--ease-kinetic);
+      }
+
+      /* حذف نشانگر پیش‌فرض موس در دسکتاپ برای فعالسازی رتیکل اختصاصی */
+      @media (min-width: 1024px) {
+        body,
+        a,
+        button,
+        .hero-dot {
+          cursor: none !important;
+        }
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+        height: auto;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--maxw);
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+        position: relative;
+        z-index: 2;
+      }
+      .section {
+        padding-block: clamp(4rem, 8vw, 7.5rem);
+      }
+
+      /* ======================================================================
+       ۲. رتیکل اختصاصی و هوشمند نشانگر موس
+    ====================================================================== */
+      .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        background-color: var(--kiln);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.2s,
+          height 0.2s,
+          background-color 0.3s;
+      }
+
+      .custom-cursor-follower {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--kiln);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+      }
+
+      body.is-hovering-interactive .custom-cursor {
+        width: 4px;
+        height: 4px;
+        background-color: var(--limestone);
+      }
+      body.is-hovering-interactive .custom-cursor-follower {
+        width: 54px;
+        height: 54px;
+        border-color: var(--kiln);
+        background-color: rgba(200, 68, 20, 0.05);
+        border-style: dashed;
+      }
+
+      /* ======================================================================
+       ۳. بنر اصلی تمام‌صفحه و اسلایدر پیشرفته (قهرمان)
+    ====================================================================== */
+      .hero-fullscreen {
+        position: relative;
+        width: 100%;
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: #111;
+      }
+
+      .hero-gallery-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+
+      .hero-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1),
+          visibility 1.4s ease;
+      }
+
+      .hero-slide.is-active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .hero-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(35%) contrast(105%) grayscale(20%);
+        transform: scale(1.1);
+        transition: transform 8s var(--ease-kinetic);
+      }
+
+      .hero-slide.is-active img {
+        transform: scale(1);
+      }
+
+      /* ایجاد سایه تیره متناسب با جهت راست‌چین برای خوانایی متون */
+      .hero-fullscreen::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to left,
+          rgba(0, 0, 0, 0.8) 35%,
+          rgba(0, 0, 0, 0.2) 100%
+        );
+        z-index: 2;
+      }
+
+      .hero-content-wrapper {
+        position: relative;
+        z-index: 3;
+        color: #ffffff;
+        padding-block: 6rem;
+      }
+
+      .hero-title {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(2.3rem, 6vw, 5rem);
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        max-width: 20ch;
+      }
+
+      .hero-description {
+        font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.85);
+        margin-top: 1.5rem;
+        max-width: 52ch;
+      }
+
+      .hero-controls {
+        position: absolute;
+        bottom: 3rem;
+        left: var(--gutter);
+        display: flex;
+        gap: 0.8rem;
+        z-index: 4;
+      }
+
+      .hero-dot {
+        width: 30px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.25);
+        border: none;
+        transition: all 0.4s ease;
+      }
+
+      .hero-dot.is-active {
+        background: var(--kiln);
+        width: 50px;
+      }
+
+      /* ======================================================================
+       ۴. بخش تیره یکپارچه با فیلتر محلی تصویر image_cf5c20.jpg
+    ====================================================================== */
+      .industrial-tint-section {
+        position: relative;
+        /* بارگذاری تصویر محلی شما در اولویت اول، و استفاده از فال‌بک آنلاین باکیفیت در صورت عدم وجود فایل در سیستم شما */
+        background-image:
+          url("image_cf5c20.jpg"),
+          url("pictures\\photo-1541888946425-d81bb19240f5.avif");
+        background-position: center;
+        background-attachment: fixed;
+        background-blend-mode: multiply;
+        background-color: var(--overlay-tint);
+        color: var(--overlay-text);
+        overflow: hidden;
+        transition: background-color 0.4s ease;
+
+        /* هندسه و برش قالب مطابق با الگوهای معماری بروتالیست */
+        clip-path: polygon(
+          0 40px,
+          50% 0,
+          100% 40px,
+          100% calc(100% - 40px),
+          50% 100%,
+          0 calc(100% - 40px)
+        );
+        padding-block: clamp(6rem, 12vw, 11rem);
+        will-change: clip-path;
+      }
+
+      .industrial-tint-section--alt {
+        background-image:
+          url("image_cf5c20.jpg"),
+          url("pictures\\photo-1541888946425-d81bb19240f5.avif");
+      }
+
+      .industrial-tint-section .section-title {
+        color: var(--overlay-text);
+      }
+      .industrial-tint-section .lede {
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      /* تایپوگرافی و عناوین ساختاریافته */
+      .eyebrow {
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+        font-weight: 700;
+        color: var(--kiln);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 1.25rem;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 2rem;
+        height: 1px;
+        background: var(--kiln);
+      }
+      .section-title {
+        font-family: var(--display);
+        font-weight: 700;
+        line-height: 1.2;
+        font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+        color: var(--limestone);
+      }
+      .lede {
+        color: var(--concrete);
+        max-width: 65ch;
+        margin-top: 1rem;
+        font-size: 1.1rem;
+      }
+
+      /* دکمه‌ها و عناصر تعاملی */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        padding: 0.95rem 1.8rem;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--limestone);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        transition:
+          color 0.4s var(--ease-kinetic),
+          border-color 0.4s var(--ease-kinetic),
+          transform 0.2s var(--ease-kinetic);
+      }
+      .btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--slab-2);
+        transform: translateY(100%);
+        z-index: -1;
+        transition: transform 0.4s var(--ease-kinetic);
+      }
+      .btn:hover::before {
+        transform: translateY(0);
+      }
+      .btn:hover {
+        border-color: var(--concrete);
+        transform: translateY(-2px);
+      }
+
+      .btn--primary {
+        background: var(--kiln);
+        border-color: var(--kiln);
+        color: #ffffff;
+        font-weight: 700;
+      }
+      .btn--primary::before {
+        background: var(--kiln-dim);
+      }
+      .btn--primary:hover {
+        color: #ffffff;
+        border-color: var(--kiln-dim);
+      }
+
+      .btn--on-tint {
+        border-color: rgba(255, 255, 255, 0.4);
+        color: #ffffff;
+      }
+      .btn--on-tint::before {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .btn--on-tint:hover {
+        border-color: #ffffff;
+      }
+
+      /* نوار ناوبری اصلی هدر */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid transparent;
+        transition:
+          background 0.3s,
+          border-color 0.3s;
+      }
+      .site-header.is-scrolled {
+        background: var(--slab);
+        border-bottom-color: var(--line);
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.02);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 78px;
+      }
+      .brand {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 1.3rem;
+        color: var(--limestone);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .brand .mark {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--kiln);
+        box-shadow: 0 0 14px var(--kiln);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2.2rem;
+      }
+      .nav-links a {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--concrete);
+        position: relative;
+      }
+      .nav-links a:hover {
+        color: var(--limestone);
+      }
+
+      .theme-toggle-btn {
+        background: none;
+        border: 1px solid var(--line);
+        color: var(--limestone);
+        padding: 0.5rem 0.9rem;
+        font-size: 0.8rem;
+        font-family: var(--body);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      /* پانل داده‌ها و مجمع آماری کینتیک */
+      .panel {
+        border: 1px solid var(--line);
+        background: var(--slab);
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 1.25rem var(--gutter);
+        border-bottom: 1px solid var(--line);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        color: var(--concrete);
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .stat {
+        padding: 2.5rem var(--gutter);
+        border-left: 1px solid var(--line);
+      }
+      .stat:last-child {
+        border-left: none;
+      }
+      .stat .num {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        color: var(--limestone);
+        line-height: 1;
+        direction: ltr;
+        display: inline-flex;
+        justify-content: flex-end;
+        width: 100%;
+      }
+      .stat .num span {
+        color: var(--kiln);
+        margin-left: 0.2rem;
+      }
+      .stat .label {
+        font-size: 0.85rem;
+        color: var(--concrete);
+        margin-top: 0.75rem;
+        font-weight: 500;
+      }
+
+      /* ======================================================================
+       ۵. ساختار سه‌بعدی کارت‌های متریال متحرک
+    ====================================================================== */
+      .grid-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3.5rem;
+        perspective: 1000px;
+      }
+
+      .product {
+        background: var(--slab);
+        border: 1px solid var(--line);
+        padding: 2.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+        transform-style: preserve-3d;
+        will-change: transform;
+        transition:
+          transform 0.15s ease-out,
+          border-color 0.4s ease;
+      }
+
+      .product-img-frame {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--graphite);
+        transform: translateZ(
+          25px
+        ); /* جابجایی لایه عکس در عمق ۳بعدی به سمت ناظر */
+        transition: transform 0.4s var(--ease-kinetic);
+      }
+
+      .product-img-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(30%) contrast(105%);
+        transition: transform 0.5s ease;
+      }
+      .product:hover .product-img-frame img {
+        transform: scale(1.06);
+        filter: grayscale(0%);
+      }
+      .product:hover {
+        border-color: var(--kiln);
+      }
+
+      .product h3 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 1.45rem;
+        color: var(--limestone);
+        transform: translateZ(15px);
+      }
+      .product p {
+        color: var(--concrete);
+        font-size: 0.96rem;
+        flex-grow: 1;
+        transform: translateZ(10px);
+        line-height: 1.65;
+      }
+      .product .grade {
+        font-family: var(--mono);
+        font-weight: 700;
+        font-size: 0.76rem;
+        color: var(--kiln);
+        direction: ltr;
+        display: inline-block;
+      }
+
+      /* چارچوب پایداری و کاهش آلایندگی */
+      .split {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .levers {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .lever {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1.5rem;
+      }
+      .lever .idx {
+        font-family: var(--mono);
+        font-weight: 700;
+        color: #ffffff;
+        background: var(--kiln);
+        width: 28px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+      }
+      .lever h4 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: #ffffff;
+        margin-bottom: 0.3rem;
+      }
+      .lever p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.98rem;
+      }
+
+      .target-card {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(0, 0, 0, 0.25);
+        padding: 2.5rem;
+        backdrop-filter: blur(5px);
+      }
+      .target-card .big {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(2.2rem, 6vw, 3.8rem);
+        line-height: 1.2;
+        color: #ffffff;
+      }
+      .target-card .big span {
+        color: var(--kiln);
+        text-shadow: 0 0 20px rgba(200, 68, 20, 0.4);
+      }
+
+      /* پر شدن نوار وضعیت متناسب با جهت راست به چپ */
+      .bar {
+        height: 10px;
+        background: rgba(255, 255, 255, 0.15);
+        margin-top: 1.5rem;
+        position: relative;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .bar i {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 0%;
+        background: #ffffff;
+        transition: width 1.5s cubic-bezier(0.86, 0, 0.07, 1);
+      }
+      .reveal.in-view .bar i {
+        width: var(--fill, 62%);
+      }
+
+      /* ماتریس پروژه‌های ملی و بین‌المللی */
+      .projects {
+        display: grid;
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+        margin-top: 3rem;
+      }
+      .project {
+        background: var(--slab);
+        padding: 2.2rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        transition: background 0.3s;
+      }
+      .project:hover {
+        background: var(--slab-2);
+      }
+      .project h3 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--limestone);
+      }
+      .project .tag {
+        font-size: 0.8rem;
+        color: var(--kiln);
+        font-weight: 700;
+      }
+      .project .meta {
+        font-size: 0.85rem;
+        color: var(--concrete);
+      }
+
+      /* اتاق خبر و مدیا استریم */
+      #news-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+      .article {
+        border: 1px solid var(--line);
+        background: var(--slab);
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        transition: border-color 0.3s;
+      }
+      .article:hover {
+        border-color: var(--kiln);
+      }
+      .article h3 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: var(--limestone);
+        line-height: 1.35;
+      }
+      .article .a-cat {
+        color: var(--kiln);
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      /* فوتر و پی‌بند سایت */
+      .cta-band {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--slab);
+      }
+      .cta-band .inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 4.5rem;
+      }
+      .cta-band h2 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        color: var(--limestone);
+      }
+
+      .site-footer {
+        padding-block: 4.5rem 2.5rem;
+        color: var(--concrete);
+        background: var(--slab);
+        border-top: 1px solid var(--line);
+      }
+      .footer-grid {
+        display: grid;
+        gap: 3rem;
+        grid-template-columns: 1fr;
+      }
+      .footer-col h5 {
+        font-size: 0.85rem;
+        color: var(--limestone);
+        margin-bottom: 1.2rem;
+        font-weight: 700;
+      }
+      .footer-col a,
+      .footer-col p {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--concrete);
+        margin-bottom: 0.6rem;
+      }
+      .footer-col a:hover {
+        color: var(--kiln);
+      }
+      .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.8rem;
+      }
+
+      /* انیمیشن‌های ظهور ملایم هوشمند */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s var(--ease-kinetic),
+          transform 0.8s var(--ease-kinetic);
+      }
+      .reveal.in-view {
+        opacity: 1;
+        transform: none;
+      }
+      .stagger-container > * {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s var(--ease-kinetic),
+          transform 0.6s var(--ease-kinetic);
+      }
+      .reveal.in-view .stagger-container > * {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (min-width: 760px) {
+        .split {
+          grid-template-columns: 1.2fr 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 2fr 1fr 1fr 1fr;
+        }
+        .project {
+          grid-template-columns: 240px 1fr auto;
+          align-items: center;
+          gap: 3rem;
+        }
+      }
+      @media (max-width: 860px) {
+        .stat-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat:nth-child(2) {
+          border-left: none;
+        }
+        .stat:nth-child(1),
+        .stat:nth-child(2) {
+          border-bottom: 1px solid var(--line);
+        }
+        .industrial-tint-section {
+          clip-path: polygon(
+            0 20px,
+            50% 0,
+            100% 20px,
+            100% calc(100% - 20px),
+            50% 100%,
+            0 calc(100% - 20px)
+          ) !important;
+        }
+      }
+      @media (max-width: 640px) {
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="custom-cursor" id="cursorDot"></div>
+    <div class="custom-cursor-follower" id="cursorFollower"></div>
+
+    <header class="site-header" id="header">
+      <div class="container nav">
+        <a href="#top" class="brand"
+          ><span class="mark" aria-hidden="true"></span>CALDERA</a
+        >
+        <nav class="nav-links" aria-label="ناوبری اصلی پرتال">
+          <a href="#products">انواع سیمان</a>
+          <a href="#sustainability">مسیر توسعه ۲۰۵۰</a>
+          <a href="#projects">پروژه‌های اجرایی</a>
+          <a href="#news">اتاق خبر</a>
+          <button
+            class="theme-toggle-btn"
+            id="themeToggle"
+            aria-label="تغییر پوسته ظاهری سایت"
+          >
+            <span id="themeBtnIcon">🌙</span>
+            <span id="themeBtnText">پوسته تیره</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero-fullscreen" id="top">
+        <div class="hero-gallery-bg" id="heroGallery">
+          <div class="hero-slide is-active">
+            <img
+              src="pictures\photo-1589939705384-5185137a7f0f.avif"
+              alt="زیرساخت‌های بتنی و مهندسی سنگین"
+            />
+          </div>
+          <div class="hero-slide">
+            <img
+              src="pictures\photo-1600585154340-be6161a56a0c.avif"
+              alt="خطوط بتنی قالبی یکپارچه معماری"
+            />
+          </div>
+          <div class="hero-slide">
+            <img
+              src="src"
+              ="pictures\photo-1541888946425-d81bb19240f5.avif"
+              alt="کارخانه فرآوری صنعتی سیمان"
+            />
+          </div>
+        </div>
+
+        <div class="container hero-content-wrapper">
+          <span class="eyebrow" style="color: #ffffff"
+            >زیرساخت‌های با کارایی بالا</span
+          >
+          <h1 class="hero-title">سازه‌هایی برای ماندگاری.</h1>
+          <p class="hero-description">
+            مجموعه کالدرا چسباننده‌های سازه‌ای تخصصی را با طول عمر طراحی ۱۰۰
+            ساله مهندسی می‌کند؛ فرآیندی نوین که شیمی چرخه‌ای سازگار با محیط زیست
+            را به هر لایه می‌آورد.
+          </p>
+          <div
+            style="
+              margin-top: 2.5rem;
+              display: flex;
+              gap: 1rem;
+              flex-wrap: wrap;
+            "
+          >
+            <a href="#products" class="btn btn--primary">مشاهده سیمان‌ها</a>
+            <a href="#sustainability" class="btn btn--on-tint"
+              >استراتژی راهبردی</a
+            >
+          </div>
+        </div>
+        <div class="hero-controls" id="heroControls"></div>
+      </section>
+
+      <section class="section">
+        <div class="container reveal">
+          <div class="panel">
+            <div class="panel-head">
+              <span>شاخص‌های عملیاتی · سال مالی ۲۰۲۶</span
+              ><span>داده‌های حسابرسی‌شده</span>
+            </div>
+            <div class="stat-grid">
+              <div class="stat">
+                <div class="num" data-value="9.4" data-suffix="Mt" data-decimal>
+                  0<span>Mt</span>
+                </div>
+                <div class="label">حجم تولید سالانه</div>
+              </div>
+              <div class="stat">
+                <div class="num" data-value="64" data-suffix="yr">
+                  0<span>yr</span>
+                </div>
+                <div class="label">پروژه‌های مستمر ثبت‌شده</div>
+              </div>
+              <div class="stat">
+                <div class="num" data-value="2800" data-comma>0</div>
+                <div class="label">متخصصان فنی فعال</div>
+              </div>
+              <div class="stat">
+                <div class="num" data-value="31" data-suffix="%">
+                  0<span>%</span>
+                </div>
+                <div class="label">جایگزینی سوخت‌های تجدیدپذیر</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="products">
+        <div class="container reveal">
+          <span class="eyebrow">ماتریس طبقه‌بندی استاندارد EN 197-1</span>
+          <h2 class="section-title">چسباننده‌های مهندسی‌شده.</h2>
+          <p class="lede">
+            هر مشخصات اجرایی نیازمند مقاومت ساختاری دقیق، شاخص‌های تاب‌آوری
+            محیطی متمایز و چرخه‌های هیدراتاسیون مشخص است.
+          </p>
+
+          <div class="grid-cards stagger-container">
+            <article class="product">
+              <div class="product-img-frame">
+                <img
+                  src="pictures\photo-1517646287270-a5a9ca602e5c.avif"
+                  alt="اجرای بتن مسلح سازه‌ای"
+                />
+              </div>
+              <span class="grade">CEM I 52,5 R</span>
+              <h3>کالدرا سازه‌ای (Structural)</h3>
+              <p>
+                سیمان پرتلند زودگیر ممتاز، ایده‌آل برای قطعات پیش‌ساخته بتنی
+                معماری با حجم تولید روزانه بالا.
+              </p>
+            </article>
+
+            <article class="product">
+              <div class="product-img-frame">
+                <img
+                  src="pictures\photo-1590381105924-c72589b9ef3f.avif"
+                  alt="بافت سطحی بتن تجاری مدرن"
+                />
+              </div>
+              <span class="grade">CEM II/A-LL 42,5 N</span>
+              <h3>کالدرا عمومی (General)</h3>
+              <p>
+                ترکیب سنگ آهک تجاری با کارایی بسیار بالا که میزان انتشار
+                آلاینده‌های فرآیند کلسیناسیون را تا ۱۵٪ تاییدشده کاهش می‌دهد.
+              </p>
+            </article>
+
+            <article class="product">
+              <div class="product-img-frame">
+                <img
+                  src="pictures\images (2).jpg"
+                  alt="سازه‌های بتنی بنادر و دیوارهای ساحلی"
+                />
+              </div>
+              <span class="grade">CEM III/B 42,5 N</span>
+              <h3>کالدرا دریایی (Marine)</h3>
+              <p>
+                حاوی درصد بالای سرباره فعال جهت ایجاد بالاترین سطح حفاظت در
+                برابر خاک‌های سولفاتی و محیط‌های خشن آب شور.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="industrial-tint-section" id="sustainability">
+        <div class="container reveal">
+          <span class="eyebrow" style="color: #ffffff"
+            >اقدامات ماتریس محیط زیست</span
+          >
+          <h2 class="section-title" style="color: #fff">
+            سیستم‌های کربن‌زدایی پایدار.
+          </h2>
+          <p class="lede">
+            با الهام از الگوی پوشش سازه‌ای تاییدشده در الگوهای ساختاری تصویر
+            image_cf5c20.jpg، وضوح کامل متن را همراه با نمایش محیط‌های فرآوری
+            واقعی حفظ می‌کنیم.
+          </p>
+
+          <div class="split" style="margin-top: 4rem">
+            <div class="levers">
+              <div class="lever">
+                <span class="idx">۰۱</span>
+                <div>
+                  <h4>چرخه‌های جایگزینی کلینکر</h4>
+                  <p>
+                    یکپارچه‌سازی رس‌های کلسینه‌شده غنی و بخش‌های سنگ آهک به طور
+                    مستقیم اثرات خروجی شیمیایی خطوط کلسیناسیون سنتی را مهار
+                    می‌کند.
+                  </p>
+                </div>
+              </div>
+              <div class="lever">
+                <span class="idx">۰۲</span>
+                <div>
+                  <h4>انتقال به انرژی‌های پاک صنعتی</h4>
+                  <p>
+                    استفاده از توده‌های زیستی (بیومس) غیرقابل بازیافت تاییدشده،
+                    خطوط فرآوری را از وابستگی به سوخت‌های فسیلی رایج مستقل
+                    می‌سازد.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="target-card">
+              <div class="eyebrow" style="color: #ffffff; margin-bottom: 1rem">
+                هدف‌گذاری نقشه راه استراتژیک
+              </div>
+              <div class="big">کربن خالص<br /><span>صفر ۲۰۵۰</span></div>
+              <div class="bar" style="--fill: 48%"><i></i></div>
+              <p
+                style="
+                  font-size: 0.8rem;
+                  color: rgba(255, 255, 255, 0.7);
+                  margin-top: 0.85rem;
+                "
+              >
+                −۱۴.۴٪ کاهش تایید شده در چگالی کربن فرآیند تا به امروز
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="container reveal">
+          <span class="eyebrow">مجموعه‌های راهبردی لوکس</span>
+          <h2 class="section-title">مهندسی و توسعه ملی.</h2>
+
+          <div class="projects stagger-container">
+            <article class="project">
+              <span class="tag">مهندسی سیستم‌های دریایی</span>
+              <div><h3>گذرگاه کانال غوطه‌ور Vågen</h3></div>
+              <span class="meta">نروژ · ۸۴,۰۰۰ متر مکعب بتن‌ریزی ثبت‌شده</span>
+            </article>
+            <article class="project">
+              <span class="tag">زیرساخت‌های هیدرولیکی عظیم</span>
+              <div><h3>سد سرریز هیدروالکتریک Halden</h3></div>
+              <span class="meta">سوئد · ۲۱۰,۰۰۰ متر مکعب بتن‌ریزی ثبت‌شده</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="industrial-tint-section industrial-tint-section--alt"
+        id="news"
+      >
+        <div class="container reveal">
+          <span class="eyebrow" style="color: #ffffff"
+            >مرکز اطلاع‌رسانی و رسانه‌ها</span
+          >
+          <h2 class="section-title" style="color: #fff">
+            گزارش‌های تایید شده صنعت.
+          </h2>
+          <p class="lede">
+            دستاوردهای آنی از خطوط تولید، پایشگاه‌های پژوهشی و کانال‌های
+            حمل‌ونقل بین‌المللی ما با فیلترهای ساختاری تصویر image_cf5c20.jpg.
+          </p>
+          <div id="news-grid"></div>
+        </div>
+      </section>
+
+      <section class="cta-band" id="contact">
+        <div class="container inner">
+          <h2>برای تنظیم مشخصات فنی و معماری سازه خود آمادگی دارید؟</h2>
+          <a href="mailto:sales@caldera.example" class="btn btn--primary"
+            >ارتباط با مهندسان فروش</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <a href="#top" class="brand" style="margin-bottom: 1rem"
+            ><span class="mark" aria-hidden="true"></span>CALDERA</a
+          >
+          <p>
+            تولیدکننده مصالح معماری با استاندارد ویژه. فرآوری مواد اولیه
+            بهینه‌سازی‌شده برای چالش‌های مهندسی طولانی‌مدت.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h5>خطوط محصولات</h5>
+          <a href="#products">کالدرا سازه‌ای (Structural)</a>
+          <a href="#products">کالدرا عمومی (General)</a>
+          <a href="#products">کالدرا دریایی (Marine)</a>
+        </div>
+        <div class="footer-col">
+          <h5>دفاتر فنی و لجستیک</h5>
+          <p>اسکله‌های لجستیک مرکزی، دفتر پایانه برگن</p>
+          <a href="mailto:engineering@caldera.example"
+            >engineering@caldera.example</a
+          >
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="year"></span> شرکت فرآوری و توسعه سیمان کالدرا</span>
+        <span
+          style="
+            border: 1px dashed var(--kiln);
+            padding: 0.3rem 0.6rem;
+            color: var(--kiln);
+          "
+          >پیکربندی بومی‌سازی شده پورتال معماری ایران</span
+        >
+      </div>
+    </footer>
+
+    <script>
+      "use strict";
+
+      /* --- م۱: سیستم هدایت کینتیک و اینرسی نشانگر اختصاصی موس --- */
+      const cursorDot = document.getElementById("cursorDot");
+      const cursorFollower = document.getElementById("cursorFollower");
+
+      let mouseX = 0,
+        mouseY = 0;
+      let followX = 0,
+        followY = 0;
+      const inertiaSpeed = 0.14;
+
+      window.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(50%, -50%)`;
+      });
+
+      function fluidCursorLoop() {
+        followX += (mouseX - followX) * inertiaSpeed;
+        followY += (mouseY - followY) * inertiaSpeed;
+        cursorFollower.style.transform = `translate3d(${followX}px, ${followY}px, 0) translate(50%, -50%)`;
+        requestAnimationFrame(fluidCursorLoop);
+      }
+      requestAnimationFrame(fluidCursorLoop);
+
+      const interactiveTargets = document.querySelectorAll(
+        "a, button, .product, .project",
+      );
+      interactiveTargets.forEach((btn) => {
+        btn.addEventListener("mouseenter", () =>
+          document.body.classList.add("is-hovering-interactive"),
+        );
+        btn.addEventListener("mouseleave", () =>
+          document.body.classList.remove("is-hovering-interactive"),
+        );
+      });
+
+      /* --- م۲: موتور افزایشی و گام به گام شمارنده‌های آماری سایت --- */
+      function runMetricIncrementation(element) {
+        const targetValue = parseFloat(element.getAttribute("data-value"));
+        const suffixString = element.getAttribute("data-suffix") || "";
+        const splitComma = element.hasAttribute("data-comma");
+        const exactDecimal = element.hasAttribute("data-decimal");
+
+        const animationLength = 2200;
+        const startingTime = performance.now();
+
+        function cycle(currentTime) {
+          const elapsed = currentTime - startingTime;
+          const progress = Math.min(elapsed / animationLength, 1);
+
+          const easeVelocity = 1 - Math.pow(1 - progress, 3);
+          const outputFrameValue = targetValue * easeVelocity;
+
+          let renderedString = "";
+          if (exactDecimal) {
+            renderedString = outputFrameValue.toFixed(1);
+          } else {
+            const structuralInt = Math.floor(outputFrameValue);
+            renderedString = splitComma
+              ? structuralInt.toLocaleString("fa-IR")
+              : structuralInt.toString();
+          }
+
+          // تبدیل اعداد انگلیسی به فارسی برای زیبایی بیشتر فونت
+          const p2f = (s) => s.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+
+          element.innerHTML = `${p2f(renderedString)}${suffixString ? `<span>${suffixString}</span>` : ""}`;
+
+          if (progress < 1) {
+            requestAnimationFrame(cycle);
+          } else {
+            const absoluteInt = Math.floor(targetValue);
+            const baselineString = exactDecimal
+              ? targetValue.toFixed(1)
+              : splitComma
+                ? absoluteInt.toLocaleString("fa-IR")
+                : targetValue.toString();
+            element.innerHTML = `${p2f(baselineString)}${suffixString ? `<span>${suffixString}</span>` : ""}`;
+          }
+        }
+        requestAnimationFrame(cycle);
+      }
+
+      /* --- م۳: ردیاب شتاب‌سنج سه‌بعدی کارت‌های متریال --- */
+      const cards = document.querySelectorAll(".product");
+      cards.forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const middleX = rect.width / 2;
+          const middleY = rect.height / 2;
+
+          const rotX = ((y - middleY) / middleY) * -8;
+          const rotY = ((x - middleX) / middleX) * 8;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        });
+      });
+
+      /* --- م۴: تغییر زوایای بروتالیست لایه‌ها همگام با اسکرول --- */
+      const tintSections = document.querySelectorAll(
+        ".industrial-tint-section",
+      );
+      window.addEventListener(
+        "scroll",
+        () => {
+          const delta = window.scrollY * 0.05;
+          const dynamicOffset = Math.min(Math.max(20 + delta, 15), 90);
+
+          tintSections.forEach((section) => {
+            section.style.clipPath = `polygon(0 ${dynamicOffset}px, 50% 0, 100% ${dynamicOffset}px, 100% calc(100% - ${dynamicOffset}px), 50% 100%, 0 calc(100% - ${dynamicOffset}px))`;
+          });
+        },
+        { passive: true },
+      );
+
+      /* --- م۵: سوئیچ هوشمند کدهای لایه رنگی تیره/روشن پرتال --- */
+      const themeToggle = document.getElementById("themeToggle");
+      const themeBtnIcon = document.getElementById("themeBtnIcon");
+      const themeBtnText = document.getElementById("themeBtnText");
+      const htmlEl = document.documentElement;
+
+      themeToggle.addEventListener("click", () => {
+        const activePalette = htmlEl.getAttribute("data-theme");
+        if (activePalette === "dark") {
+          htmlEl.setAttribute("data-theme", "light");
+          themeBtnIcon.textContent = "🌙";
+          themeBtnText.textContent = "پوسته تیره";
+        } else {
+          htmlEl.setAttribute("data-theme", "dark");
+          themeBtnIcon.textContent = "☀️";
+          themeBtnText.textContent = "پوسته روشن";
+        }
+      });
+
+      /* --- م۶: چرخه اتوماتیک اسلایدر بنر اصلی --- */
+      const heroSlider = document.getElementById("heroGallery");
+      const heroSlides = heroSlider.querySelectorAll(".hero-slide");
+      const heroDotsContainer = document.getElementById("heroControls");
+      let activeSlideIndex = 0;
+      let sliderAutoTimer;
+
+      heroSlides.forEach((_, stepIndex) => {
+        const singleDot = document.createElement("button");
+        singleDot.className =
+          "hero-dot" + (stepIndex === 0 ? " is-active" : "");
+        singleDot.addEventListener("click", () => renderTargetSlide(stepIndex));
+        heroDotsContainer.appendChild(singleDot);
+      });
+
+      const allDots = heroDotsContainer.querySelectorAll(".hero-dot");
+
+      function renderTargetSlide(targetIdx) {
+        heroSlides[activeSlideIndex].classList.remove("is-active");
+        allDots[activeSlideIndex].classList.remove("is-active");
+        activeSlideIndex = targetIdx;
+        heroSlides[activeSlideIndex].classList.add("is-active");
+        allDots[activeSlideIndex].classList.add("is-active");
+        kickstartTimerCycle();
+      }
+
+      function advanceSequence() {
+        let progressiveIndex = (activeSlideIndex + 1) % heroSlides.length;
+        renderTargetSlide(progressiveIndex);
+      }
+
+      function kickstartTimerCycle() {
+        clearInterval(sliderAutoTimer);
+        sliderAutoTimer = setInterval(advanceSequence, 6500);
+      }
+      kickstartTimerCycle();
+
+      /* --- م۷: کنترلر و ناظر تقاطع برای انیمیشن‌های ورود به صفحه --- */
+      const headerBar = document.getElementById("header");
+      const handleScrollThrottling = () =>
+        headerBar.classList.toggle("is-scrolled", window.scrollY > 40);
+      window.addEventListener("scroll", handleScrollThrottling, {
+        passive: true,
+      });
+      handleScrollThrottling();
+
+      const elementObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+
+              const staticNumbers = entry.target.querySelectorAll(".num");
+              staticNumbers.forEach((numberElement) => {
+                if (!numberElement.classList.contains("counted")) {
+                  numberElement.classList.add("counted");
+                  runMetricIncrementation(numberElement);
+                }
+              });
+
+              elementObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05 },
+      );
+
+      document
+        .querySelectorAll(".reveal, section")
+        .forEach((targetItem) => elementObserver.observe(targetItem));
+
+      /* --- م۸: دیتابیس لوکال و رندر هوشمند بخش اخبار --- */
+      const corporateNewsStream = [
+        {
+          title:
+            "تایید نهایی فرمولاسیون بتن سازه‌ای کالدرا در آزمون‌های بین‌المللی مقاومت",
+          date: "2026-06-02",
+          category: "داده‌های فنی",
+          excerpt:
+            "نتایج ارزیابی‌های آزمایشگاهی مقاومت بیومکانیکی عالی قطعات پیش‌ساخته را در پروژه‌های بزرگ به اثبات رساند.",
+        },
+        {
+          title:
+            "بهینه‌سازی کوره کلسیناسیون خطوط فرآوری با سوخت‌های زیستی جدید",
+          date: "2026-05-14",
+          category: "بخش عملیات",
+          excerpt:
+            "سیستم‌های نوین پردازش توده‌های زیستی، رکوردهای جدیدی را در کاهش گازهای گلخانه‌ای دی اکسید کربن ثبت کردند.",
+        },
+      ];
+
+      const newsGridWrapper = document.getElementById("news-grid");
+
+      // قالب‌بندی تاریخ‌های میلادی به ساختار تقویم و خط بومی ایران
+      const isoDateToReadable = (isoString) =>
+        new Date(isoString).toLocaleDateString("fa-IR", {
+          day: "2-digit",
+          month: "long",
+          year: "numeric",
+        });
+      const escapeSanitize = (rawStr) =>
+        rawStr.replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+
+      newsGridWrapper.innerHTML = corporateNewsStream
+        .map(
+          (articleItem) => `
+      <article class="article" style="background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(4px);">
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:0.5rem;">
+          <span class="a-cat" style="color:#FFFFFF; background:var(--kiln); padding:0.1rem 0.5rem; border-radius: 2px;">${escapeSanitize(articleItem.category)}</span>
+          <time datetime="${articleItem.date}" style="color:#FFFFFF;">${isoDateToReadable(articleItem.date)}</time>
+        </div>
+        <h3 style="color:#FFFFFF; margin-top: 0.5rem;">${escapeSanitize(articleItem.title)}</h3>
+        <p style="color:rgba(255,255,255,0.8); font-size:0.95rem; margin-top: 0.5rem;">${escapeSanitize(articleItem.excerpt)}</p>
+      </article>`,
+        )
+        .join("");
+
+      // تبدیل خودکار سال جاری در پی‌بند سایت
+      document.getElementById("year").textContent =
+        new Date().toLocaleDateString("fa-IR", { year: "numeric" });
+    </script>
+  </body>
+</html>

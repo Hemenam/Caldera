@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Caldera Cement — Sustainable Horizons</title>
+    <meta
+      name="description"
+      content="Low-carbon cement binders for heavy infrastructure, marine, and architectural precast layouts."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ======================================================================
+       1. THEME ENGINE & INDUSTRIAL VARIABLES
+    ====================================================================== */
+      :root {
+        --graphite: #faf9f5; /* Warm alabaster sand */
+        --slab: #ffffff; /* Clean white panels */
+        --slab-2: #f3efe9; /* Soft warm structural tint */
+        --concrete: #5c5852; /* Deep charcoal body text */
+        --limestone: #1e1d1a; /* Primary bold ink titles */
+        --kiln: #c84414; /* Premium friendly terracotta */
+        --kiln-dim: #96300a;
+        --line: #e6e2d8; /* Soft separation borders */
+        --overlay-tint: rgba(
+          200,
+          68,
+          20,
+          0.88
+        ); /* Terracotta overlay matching image_cf5c20.jpg */
+        --overlay-text: #ffffff;
+
+        --display: "Space Grotesk", system-ui, sans-serif;
+        --body: "Archivo", system-ui, sans-serif;
+        --mono: "Space Mono", ui-monospace, monospace;
+        --gutter: clamp(1.25rem, 5vw, 4.5rem);
+        --maxw: 1240px;
+        --ease-kinetic: cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      [data-theme="dark"] {
+        --graphite: #141311;
+        --slab: #1d1c19;
+        --slab-2: #262421;
+        --concrete: #a59f96;
+        --limestone: #ebe7df;
+        --kiln: #e15a2b;
+        --kiln-dim: #b8451f;
+        --line: #2f2d29;
+        --overlay-tint: rgba(29, 28, 25, 0.94);
+        --overlay-text: #ebe7df;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--graphite);
+        color: var(--concrete);
+        font-family: var(--body);
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        transition:
+          background 0.4s var(--ease-kinetic),
+          color 0.4s var(--ease-kinetic);
+      }
+
+      /* Hide standard cursor on desktop screens to allow the custom reticle to express depth */
+      @media (min-width: 1024px) {
+        body,
+        a,
+        button,
+        .hero-dot {
+          cursor: none !important;
+        }
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+        height: auto;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--maxw);
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+        position: relative;
+        z-index: 2;
+      }
+      .section {
+        padding-block: clamp(4rem, 8vw, 7.5rem);
+      }
+
+      /* ======================================================================
+       2. INNOVATION: ARCHITECTURAL CUSTOM CURSOR RETICLE
+    ====================================================================== */
+      .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        background-color: var(--kiln);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.2s,
+          height 0.2s,
+          background-color 0.3s;
+      }
+
+      .custom-cursor-follower {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--kiln);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+      }
+
+      /* Cursor modification states triggered by layout scripts */
+      body.is-hovering-interactive .custom-cursor {
+        width: 4px;
+        height: 4px;
+        background-color: var(--limestone);
+      }
+      body.is-hovering-interactive .custom-cursor-follower {
+        width: 54px;
+        height: 54px;
+        border-color: var(--kiln);
+        background-color: rgba(200, 68, 20, 0.05);
+        border-style: dashed;
+      }
+
+      /* ======================================================================
+       3. FULL-SIZED TOP HERO SLIDER (100% VIEWPORT WIDTH)
+    ====================================================================== */
+      .hero-fullscreen {
+        position: relative;
+        width: 100%;
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: #111;
+      }
+
+      .hero-gallery-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+
+      .hero-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1),
+          visibility 1.4s ease;
+      }
+
+      .hero-slide.is-active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .hero-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(35%) contrast(105%) grayscale(20%);
+        transform: scale(1.1);
+        transition: transform 8s var(--ease-kinetic);
+      }
+
+      .hero-slide.is-active img {
+        transform: scale(1);
+      }
+
+      .hero-fullscreen::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          rgba(0, 0, 0, 0.75) 35%,
+          rgba(0, 0, 0, 0.2) 100%
+        );
+        z-index: 2;
+      }
+
+      .hero-content-wrapper {
+        position: relative;
+        z-index: 3;
+        color: #ffffff;
+        padding-block: 6rem;
+      }
+
+      .hero-title {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        max-width: 15ch;
+      }
+
+      .hero-description {
+        font-size: clamp(1.05rem, 2vw, 1.35rem);
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.85);
+        margin-top: 1.5rem;
+        max-width: 46ch;
+      }
+
+      .hero-controls {
+        position: absolute;
+        bottom: 3rem;
+        right: var(--gutter);
+        display: flex;
+        gap: 0.8rem;
+        z-index: 4;
+      }
+
+      .hero-dot {
+        width: 30px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.25);
+        border: none;
+        transition: all 0.4s ease;
+      }
+
+      .hero-dot.is-active {
+        background: var(--kiln);
+        width: 50px;
+      }
+
+      /* ======================================================================
+       4. THE image_cf5c20.jpg TINT SECTION (WITH DYNAMIC TRANSITIONS)
+    ====================================================================== */
+      .industrial-tint-section {
+        position: relative;
+        /* Tries your local file image_cf5c20.jpg first. If missing, automatically loads the high-res Unsplash concrete architectural asset fallback */
+        background-image:
+          url("image_cf5c20.jpg"),
+          url("pictures\\photo-1590069261209-f8e9b8642343.avif");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-blend-mode: multiply;
+        background-color: var(--overlay-tint);
+        color: var(--overlay-text);
+        overflow: hidden;
+        transition: background-color 0.4s ease;
+
+        /* Base curve geometries matching industrial layouts */
+        clip-path: polygon(
+          0 40px,
+          50% 0,
+          100% 40px,
+          100% calc(100% - 40px),
+          50% 100%,
+          0 calc(100% - 40px)
+        );
+        padding-block: clamp(6rem, 12vw, 11rem);
+        will-change: clip-path;
+      }
+
+      .industrial-tint-section--alt {
+        background-image:
+          url("image_cf5c20.jpg"),
+          url("pictures\\photo-1541888946425-d81bb19240f5.avif");
+      }
+
+      .industrial-tint-section .section-title {
+        color: var(--overlay-text);
+      }
+      .industrial-tint-section .lede {
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      /* TYPOGRAPHY BLOCKS */
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--kiln);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 1.25rem;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 2rem;
+        height: 1px;
+        background: var(--kiln);
+      }
+      .section-title {
+        font-family: var(--display);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        color: var(--limestone);
+      }
+      .lede {
+        color: var(--concrete);
+        max-width: 58ch;
+        margin-top: 1rem;
+        font-size: 1.1rem;
+      }
+
+      /* CORE ACTIONS */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.95rem 1.6rem;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--limestone);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        transition:
+          color 0.4s var(--ease-kinetic),
+          border-color 0.4s var(--ease-kinetic),
+          transform 0.2s var(--ease-kinetic);
+      }
+      .btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--slab-2);
+        transform: translateY(100%);
+        z-index: -1;
+        transition: transform 0.4s var(--ease-kinetic);
+      }
+      .btn:hover::before {
+        transform: translateY(0);
+      }
+      .btn:hover {
+        border-color: var(--concrete);
+        transform: translateY(-2px);
+      }
+
+      .btn--primary {
+        background: var(--kiln);
+        border-color: var(--kiln);
+        color: #ffffff;
+        font-weight: 700;
+      }
+      .btn--primary::before {
+        background: var(--kiln-dim);
+      }
+      .btn--primary:hover {
+        color: #ffffff;
+        border-color: var(--kiln-dim);
+      }
+
+      .btn--on-tint {
+        border-color: rgba(255, 255, 255, 0.4);
+        color: #ffffff;
+      }
+      .btn--on-tint::before {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .btn--on-tint:hover {
+        border-color: #ffffff;
+      }
+
+      /* NAVIGATION BAR */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid transparent;
+        transition:
+          background 0.3s,
+          border-color 0.3s;
+      }
+      .site-header.is-scrolled {
+        background: var(--slab);
+        border-bottom-color: var(--line);
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.02);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 78px;
+      }
+      .brand {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 1.2rem;
+        letter-spacing: 0.02em;
+        color: var(--limestone);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .brand .mark {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--kiln);
+        box-shadow: 0 0 14px var(--kiln);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2.2rem;
+      }
+      .nav-links a {
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        color: var(--concrete);
+        position: relative;
+      }
+      .nav-links a:hover {
+        color: var(--limestone);
+      }
+
+      .theme-toggle-btn {
+        background: none;
+        border: 1px solid var(--line);
+        color: var(--limestone);
+        padding: 0.5rem 0.8rem;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      /* METRIC PANELS */
+      .panel {
+        border: 1px solid var(--line);
+        background: var(--slab);
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 1.25rem var(--gutter);
+        border-bottom: 1px solid var(--line);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--concrete);
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .stat {
+        padding: 2.5rem var(--gutter);
+        border-right: 1px solid var(--line);
+      }
+      .stat:last-child {
+        border-right: none;
+      }
+      .stat .num {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        color: var(--limestone);
+        line-height: 1;
+      }
+      .stat .num span {
+        color: var(--kiln);
+      }
+      .stat .label {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--concrete);
+        margin-top: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      /* ======================================================================
+       5. 3D TRANSFORM LIGHTING FRAME CARDS
+    ====================================================================== */
+      .grid-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3.5rem;
+        perspective: 1000px;
+      }
+
+      .product {
+        background: var(--slab);
+        border: 1px solid var(--line);
+        padding: 2.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+        transform-style: preserve-3d;
+        will-change: transform;
+        transition:
+          transform 0.15s ease-out,
+          border-color 0.4s ease;
+      }
+
+      .product-img-frame {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--graphite);
+        transform: translateZ(
+          25px
+        ); /* Forces structural image layer to lift outward in 3D */
+        transition: transform 0.4s var(--ease-kinetic);
+      }
+
+      .product-img-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(30%) contrast(105%);
+        transition: transform 0.5s ease;
+      }
+      .product:hover .product-img-frame img {
+        transform: scale(1.06);
+        filter: grayscale(0%);
+      }
+      .product:hover {
+        border-color: var(--kiln);
+      }
+
+      .product h3 {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 1.45rem;
+        color: var(--limestone);
+        transform: translateZ(15px);
+      }
+      .product p {
+        color: var(--concrete);
+        font-size: 0.96rem;
+        flex-grow: 1;
+        transform: translateZ(10px);
+      }
+      .product .grade {
+        font-family: var(--mono);
+        font-weight: 700;
+        font-size: 0.76rem;
+        color: var(--kiln);
+      }
+
+      /* SUSTAINABILITY LAYOUTS */
+      .split {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .levers {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .lever {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1.5rem;
+      }
+      .lever .idx {
+        font-family: var(--mono);
+        font-weight: 700;
+        color: #ffffff;
+        background: var(--kiln);
+        width: 28px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+      }
+      .lever h4 {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 1.3rem;
+        color: #ffffff;
+        margin-bottom: 0.3rem;
+      }
+      .lever p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.98rem;
+      }
+
+      .target-card {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(0, 0, 0, 0.25);
+        padding: 2.5rem;
+        backdrop-filter: blur(5px);
+      }
+      .target-card .big {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        line-height: 1.1;
+        color: #ffffff;
+      }
+      .target-card .big span {
+        color: var(--kiln);
+        text-shadow: 0 0 20px rgba(200, 68, 20, 0.4);
+      }
+      .bar {
+        height: 10px;
+        background: rgba(255, 255, 255, 0.15);
+        margin-top: 1.5rem;
+        position: relative;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .bar i {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 0%;
+        background: #ffffff;
+        transition: width 1.5s cubic-bezier(0.86, 0, 0.07, 1);
+      }
+      .reveal.in-view .bar i {
+        width: var(--fill, 62%);
+      }
+
+      /* MATRIX FIELDS */
+      .projects {
+        display: grid;
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+        margin-top: 3rem;
+      }
+      .project {
+        background: var(--slab);
+        padding: 2.2rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        transition: background 0.3s;
+      }
+      .project:hover {
+        background: var(--slab-2);
+      }
+      .project h3 {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 1.5rem;
+        color: var(--limestone);
+      }
+      .project .tag {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--kiln);
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+      .project .meta {
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        color: var(--concrete);
+      }
+
+      /* NEWS DECK */
+      #news-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+      .article {
+        border: 1px solid var(--line);
+        background: var(--slab);
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        transition: border-color 0.3s;
+      }
+      .article:hover {
+        border-color: var(--kiln);
+      }
+      .article h3 {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 1.3rem;
+        color: var(--limestone);
+        line-height: 1.25;
+      }
+      .article .a-cat {
+        color: var(--kiln);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+
+      /* FOOTER STRUCTURES */
+      .cta-band {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--slab);
+      }
+      .cta-band .inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 4.5rem;
+      }
+      .cta-band h2 {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        color: var(--limestone);
+      }
+
+      .site-footer {
+        padding-block: 4.5rem 2.5rem;
+        color: var(--concrete);
+        background: var(--slab);
+        border-top: 1px solid var(--line);
+      }
+      .footer-grid {
+        display: grid;
+        gap: 3rem;
+        grid-template-columns: 1fr;
+      }
+      .footer-col h5 {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--limestone);
+        margin-bottom: 1.2rem;
+        letter-spacing: 0.05em;
+      }
+      .footer-col a,
+      .footer-col p {
+        display: block;
+        font-size: 0.92rem;
+        color: var(--concrete);
+        margin-bottom: 0.6rem;
+      }
+      .footer-col a:hover {
+        color: var(--kiln);
+      }
+      .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--line);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+      }
+
+      /* OBSERVER MOTION FALLBACKS */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s var(--ease-kinetic),
+          transform 0.8s var(--ease-kinetic);
+      }
+      .reveal.in-view {
+        opacity: 1;
+        transform: none;
+      }
+      .stagger-container > * {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s var(--ease-kinetic),
+          transform 0.6s var(--ease-kinetic);
+      }
+      .reveal.in-view .stagger-container > * {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (min-width: 760px) {
+        .split {
+          grid-template-columns: 1.2fr 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 2fr 1fr 1fr 1fr;
+        }
+        .project {
+          grid-template-columns: 220px 1fr auto;
+          align-items: center;
+          gap: 3rem;
+        }
+      }
+      @media (max-width: 860px) {
+        .stat-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat:nth-child(2) {
+          border-right: none;
+        }
+        .stat:nth-child(1),
+        .stat:nth-child(2) {
+          border-bottom: 1px solid var(--line);
+        }
+        .industrial-tint-section {
+          clip-path: polygon(
+            0 20px,
+            50% 0,
+            100% 20px,
+            100% calc(100% - 20px),
+            50% 100%,
+            0 calc(100% - 20px)
+          ) !important;
+        }
+      }
+      @media (max-width: 640px) {
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="custom-cursor" id="cursorDot"></div>
+    <div class="custom-cursor-follower" id="cursorFollower"></div>
+
+    <header class="site-header" id="header">
+      <div class="container nav">
+        <a href="#top" class="brand"
+          ><span class="mark" aria-hidden="true"></span>CALDERA</a
+        >
+        <nav class="nav-links" aria-label="Main Portfolio Navigation">
+          <a href="#products">Cements</a>
+          <a href="#sustainability">Path 2050</a>
+          <a href="#projects">Deployments</a>
+          <a href="#news">Newsroom</a>
+          <button
+            class="theme-toggle-btn"
+            id="themeToggle"
+            aria-label="Switch visual design palette"
+          >
+            <span id="themeBtnIcon">🌙</span>
+            <span id="themeBtnText">Dark Scheme</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero-fullscreen" id="top">
+        <div class="hero-gallery-bg" id="heroGallery">
+          <div class="hero-slide is-active">
+            <img
+              src="pictures\photo-1589939705384-5185137a7f0f.avif"
+              alt="Mass structural civil infrastructure framework"
+            />
+          </div>
+          <div class="hero-slide">
+            <img
+              src="pictures\photo-1600585154340-be6161a56a0c.avif"
+              alt="Clean architectural raw casted concrete profile wall lines"
+            />
+          </div>
+          <div class="hero-slide">
+            <img
+              src="pictures\photo-1541888946425-d81bb19240f5.avif"
+              alt="Heavy duty industrial rotary processing plant site towers"
+            />
+          </div>
+        </div>
+
+        <div class="container hero-content-wrapper">
+          <span class="eyebrow" style="color: #ffffff"
+            >High Performance Infrastructure</span
+          >
+          <h1 class="hero-title" data-scramble>Foundations built to last.</h1>
+          <p class="hero-description">
+            Caldera engineers specialized structural binders engineered to a
+            100-year design asset life, introducing eco-friendly loop chemistry
+            to every layer.
+          </p>
+          <div
+            style="
+              margin-top: 2.5rem;
+              display: flex;
+              gap: 1rem;
+              flex-wrap: wrap;
+            "
+          >
+            <a href="#products" class="btn btn--primary">View Our Cements</a>
+            <a href="#sustainability" class="btn btn--on-tint"
+              >Strategic Strategy</a
+            >
+          </div>
+        </div>
+        <div class="hero-controls" id="heroControls"></div>
+      </section>
+
+      <section class="section">
+        <div class="container reveal">
+          <div class="panel">
+            <div class="panel-head">
+              <span>Operational Indexes · FY2026</span><span>Audited Data</span>
+            </div>
+            <div class="stat-grid">
+              <div class="stat">
+                <div class="num" data-value="9.4" data-suffix="Mt" data-decimal>
+                  0<span>Mt</span>
+                </div>
+                <div class="label">Annual Output Volume</div>
+              </div>
+              <div class="stat">
+                <div class="num" data-value="64" data-suffix="yr">
+                  0<span>yr</span>
+                </div>
+                <div class="label">Continuous Logged Pipeline</div>
+              </div>
+              <div class="stat">
+                <div class="num" data-value="2800" data-comma>0</div>
+                <div class="label">Technical Experts</div>
+              </div>
+              <div class="stat">
+                <div class="num" data-value="31" data-suffix="%">
+                  0<span>%</span>
+                </div>
+                <div class="label">Alternative Fuel Substitution</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="products">
+        <div class="container reveal">
+          <span class="eyebrow">EN 197-1 Classification Matrix</span>
+          <h2 class="section-title" data-scramble>Engineered Binders.</h2>
+          <p class="lede">
+            Every deployment profile requires exact strength gains,
+            environmental resilience indicators, and hydration cycles.
+          </p>
+
+          <div class="grid-cards stagger-container">
+            <article class="product">
+              <div class="product-img-frame">
+                <img
+                  src="pictures\photo-1517646287270-a5a9ca602e5c.avif"
+                  alt="Reinforced infrastructure concrete installation"
+                />
+              </div>
+              <span class="grade">CEM I 52,5 R</span>
+              <h3>Caldera Structural</h3>
+              <p>
+                Premium rapid-setting Portland cement ideal for precast
+                architectural structures turning over high daily volumes.
+              </p>
+            </article>
+
+            <article class="product">
+              <div class="product-img-frame">
+                <img
+                  src="pictures\photo-1590381105924-c72589b9ef3f.avif"
+                  alt="Modern concrete surface design texture"
+                />
+              </div>
+              <span class="grade">CEM II/A-LL 42,5 N</span>
+              <h3>Caldera General</h3>
+              <p>
+                High-workability commercial limestone blend lowering net process
+                emissions profiles by a verified 15% metric margin.
+              </p>
+            </article>
+
+            <article class="product">
+              <div class="product-img-frame">
+                <img
+                  src="pictures\images (2).jpg"
+                  alt="Heavy harbor marine docks walls structures"
+                />
+              </div>
+              <span class="grade">CEM III/B 42,5 N</span>
+              <h3>Caldera Marine</h3>
+              <p>
+                High slag-fraction component delivering premier protection
+                benchmarks against high sulfate soils and saltwater arrays.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="industrial-tint-section" id="sustainability">
+        <div class="container reveal">
+          <span class="eyebrow" style="color: #ffffff"
+            >Environmental Matrix Actions</span
+          >
+          <h2 class="section-title" style="color: #fff" data-scramble>
+            Decarbonization Systems.
+          </h2>
+          <p class="lede">
+            Mimicking the structural overlay pattern validated within
+            image_cf5c20.jpg, we maintain absolute reading clarity while
+            visualizing real processing environments.
+          </p>
+
+          <div class="split" style="margin-top: 4rem">
+            <div class="levers">
+              <div class="lever">
+                <span class="idx">01</span>
+                <div>
+                  <h4>Clinker Replacement Loops</h4>
+                  <p>
+                    Integrating rich calcined clays and limestone fractions
+                    directly mitigates chemical output signatures from
+                    traditional calcination lines.
+                  </p>
+                </div>
+              </div>
+              <div class="lever">
+                <span class="idx">02</span>
+                <div>
+                  <h4>Clean Energetics Transition</h4>
+                  <p>
+                    Utilizing certified non-recyclable biomass arrays isolates
+                    processing lines from typical crude fuel energy reliance
+                    profiles.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="target-card">
+              <div class="eyebrow" style="color: #ffffff; margin-bottom: 1rem">
+                Strategic Milestone Target
+              </div>
+              <div class="big">Net&nbsp;<span>Zero</span><br />Carbon 2050</div>
+              <div class="bar" style="--fill: 48%"><i></i></div>
+              <p
+                style="
+                  font-family: var(--mono);
+                  font-size: 0.74rem;
+                  color: rgba(255, 255, 255, 0.7);
+                  margin-top: 0.85rem;
+                "
+              >
+                −14.4% Certified Carbon Density Abatement Verified to Date
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="container reveal">
+          <span class="eyebrow">Strategic Portfolios</span>
+          <h2 class="section-title" data-scramble>National Engineering.</h2>
+
+          <div class="projects stagger-container">
+            <article class="project">
+              <span class="tag">Marine Systems Engineering</span>
+              <div><h3>Vågen Submerged Channel Crossing</h3></div>
+              <span class="meta">Norway · 84,000 m³ Logged</span>
+            </article>
+            <article class="project">
+              <span class="tag">Mass Hydraulic Infrastructure</span>
+              <div><h3>Halden Hydroelectric Spillway Barrier</h3></div>
+              <span class="meta">Sweden · 210,000 m³ Logged</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="industrial-tint-section industrial-tint-section--alt"
+        id="news"
+      >
+        <div class="container reveal">
+          <span class="eyebrow" style="color: #ffffff">Media Stream Hub</span>
+          <h2 class="section-title" style="color: #fff" data-scramble>
+            Verified Logs.
+          </h2>
+          <p class="lede">
+            Real-time milestones from our processing lines, research logs, and
+            international shipping channels using image_cf5c20.jpg framework
+            filters.
+          </p>
+          <div id="news-grid"></div>
+        </div>
+      </section>
+
+      <section class="cta-band" id="contact">
+        <div class="container inner">
+          <h2>Ready to configure technical architectural specifications?</h2>
+          <a href="mailto:sales@caldera.example" class="btn btn--primary"
+            >Connect with Sales Engineers</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <a href="#top" class="brand" style="margin-bottom: 1rem"
+            ><span class="mark" aria-hidden="true"></span>CALDERA</a
+          >
+          <p>
+            Premium architectural materials. Processing infrastructure optimized
+            for long-horizon civil engineering challenges.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h5>Product Lines</h5>
+          <a href="#products">Caldera Structural</a>
+          <a href="#products">Caldera General</a>
+          <a href="#products">Caldera Marine</a>
+        </div>
+        <div class="footer-col">
+          <h5>Engineering Offices</h5>
+          <p>Central Logistics Quays, Bergen Terminal Office</p>
+          <a href="mailto:engineering@caldera.example"
+            >engineering@caldera.example</a
+          >
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span
+          >© <span id="year"></span> Caldera Cement Processing Corporation</span
+        >
+        <span
+          style="
+            border: 1px dashed var(--kiln);
+            padding: 0.3rem 0.6rem;
+            color: var(--kiln);
+          "
+          >Integrated Architectural Portal Configuration</span
+        >
+      </div>
+    </footer>
+
+    <script>
+      "use strict";
+
+      /* --- M1: ARCHITECTURAL INERTIAL MOUSE CURSOR --- */
+      const cursorDot = document.getElementById("cursorDot");
+      const cursorFollower = document.getElementById("cursorFollower");
+
+      let mouseX = 0,
+        mouseY = 0;
+      let followX = 0,
+        followY = 0;
+      const inertiaSpeed = 0.14;
+
+      window.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      });
+
+      function fluidCursorLoop() {
+        followX += (mouseX - followX) * inertiaSpeed;
+        followY += (mouseY - followY) * inertiaSpeed;
+        cursorFollower.style.transform = `translate3d(${followX}px, ${followY}px, 0) translate(-50%, -50%)`;
+        requestAnimationFrame(fluidCursorLoop);
+      }
+      requestAnimationFrame(fluidCursorLoop);
+
+      const interactiveTargets = document.querySelectorAll(
+        "a, button, .product, .project",
+      );
+      interactiveTargets.forEach((btn) => {
+        btn.addEventListener("mouseenter", () =>
+          document.body.classList.add("is-hovering-interactive"),
+        );
+        btn.addEventListener("mouseleave", () =>
+          document.body.classList.remove("is-hovering-interactive"),
+        );
+      });
+
+      /* --- M2: CHARACTER SCRAMBLE ENGINE --- */
+      class TextScrambler {
+        constructor(el) {
+          this.el = el;
+          this.chars = "!<>-_\\/[]{}—=+*^?#________";
+          this.update = this.update.bind(this);
+        }
+        setText(newText) {
+          this.oldText = this.el.innerText;
+          this.newText = newText;
+          this.queue = [];
+          for (let i = 0; i < this.newText.length; i++) {
+            const from = this.oldText[i] || "";
+            const to = this.newText[i] || "";
+            const start = Math.floor(Math.random() * 25);
+            const end = start + Math.floor(Math.random() * 25);
+            this.queue.push({ from, to, start, end });
+          }
+          cancelAnimationFrame(this.frameId);
+          this.frame = 0;
+          this.update();
+        }
+        update() {
+          let output = "";
+          let complete = 0;
+          for (let i = 0, n = this.queue.length; i < n; i++) {
+            let { from, to, start, end, char } = this.queue[i];
+            if (this.frame >= end) {
+              complete++;
+              output += to;
+            } else if (this.frame >= start) {
+              if (!char || Math.random() < 0.28) {
+                char =
+                  this.chars[Math.floor(Math.random() * this.chars.length)];
+                this.queue[i].char = char;
+              }
+              output += `<span style="color:var(--kiln);">${char}</span>`;
+            } else {
+              output += from;
+            }
+          }
+          this.el.innerHTML = output;
+          if (complete < this.queue.length) {
+            this.frameId = requestAnimationFrame(this.update);
+            this.frame++;
+          } else {
+            this.el.innerText = this.newText;
+          }
+        }
+      }
+
+      /* --- M3: DEELERATION NUMBER COUNTER --- */
+      function runMetricIncrementation(element) {
+        const targetValue = parseFloat(element.getAttribute("data-value"));
+        const suffixString = element.getAttribute("data-suffix") || "";
+        const splitComma = element.hasAttribute("data-comma");
+        const exactDecimal = element.hasAttribute("data-decimal");
+
+        const animationLength = 2200;
+        const startingTime = performance.now();
+
+        function cycle(currentTime) {
+          const elapsed = currentTime - startingTime;
+          const progress = Math.min(elapsed / animationLength, 1);
+
+          const easeVelocity = 1 - Math.pow(1 - progress, 3);
+          const outputFrameValue = targetValue * easeVelocity;
+
+          let renderedString = "";
+          if (exactDecimal) {
+            renderedString = outputFrameValue.toFixed(1);
+          } else {
+            const structuralInt = Math.floor(outputFrameValue);
+            renderedString = splitComma
+              ? structuralInt.toLocaleString("en-US")
+              : structuralInt.toString();
+          }
+
+          element.innerHTML = `${renderedString}${suffixString ? `<span>${suffixString}</span>` : ""}`;
+
+          if (progress < 1) {
+            requestAnimationFrame(cycle);
+          } else {
+            const absoluteInt = Math.floor(targetValue);
+            const baselineString = exactDecimal
+              ? targetValue.toFixed(1)
+              : splitComma
+                ? absoluteInt.toLocaleString("en-US")
+                : targetValue.toString();
+            element.innerHTML = `${baselineString}${suffixString ? `<span>${suffixString}</span>` : ""}`;
+          }
+        }
+        requestAnimationFrame(cycle);
+      }
+
+      /* --- M4: 3D CARD TILT TRACKING --- */
+      const cards = document.querySelectorAll(".product");
+      cards.forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const middleX = rect.width / 2;
+          const middleY = rect.height / 2;
+
+          const rotX = ((y - middleY) / middleY) * -8;
+          const rotY = ((x - middleX) / middleX) * 8;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        });
+      });
+
+      /* --- M5: SCROLL GEOMETRY SHIFTER --- */
+      const tintSections = document.querySelectorAll(
+        ".industrial-tint-section",
+      );
+      window.addEventListener(
+        "scroll",
+        () => {
+          const delta = window.scrollY * 0.05;
+          const dynamicOffset = Math.min(Math.max(20 + delta, 15), 90);
+
+          tintSections.forEach((section) => {
+            section.style.clipPath = `polygon(0 ${dynamicOffset}px, 50% 0, 100% ${dynamicOffset}px, 100% calc(100% - ${dynamicOffset}px), 50% 100%, 0 calc(100% - ${dynamicOffset}px))`;
+          });
+        },
+        { passive: true },
+      );
+
+      /* --- M6: PALETTE VARIANT SWITCHES --- */
+      const themeToggle = document.getElementById("themeToggle");
+      const themeBtnIcon = document.getElementById("themeBtnIcon");
+      const themeBtnText = document.getElementById("themeBtnText");
+      const htmlEl = document.documentElement;
+
+      themeToggle.addEventListener("click", () => {
+        const activePalette = htmlEl.getAttribute("data-theme");
+        if (activePalette === "dark") {
+          htmlEl.setAttribute("data-theme", "light");
+          themeBtnIcon.textContent = "🌙";
+          themeBtnText.textContent = "Dark Scheme";
+        } else {
+          htmlEl.setAttribute("data-theme", "dark");
+          themeBtnIcon.textContent = "☀️";
+          themeBtnText.textContent = "Light Scheme";
+        }
+      });
+
+      /* --- M7: HERO IMAGING GALLERY --- */
+      const heroSlider = document.getElementById("heroGallery");
+      const heroSlides = heroSlider.querySelectorAll(".hero-slide");
+      const heroDotsContainer = document.getElementById("heroControls");
+      let activeSlideIndex = 0;
+      let sliderAutoTimer;
+
+      heroSlides.forEach((_, stepIndex) => {
+        const singleDot = document.createElement("button");
+        singleDot.className =
+          "hero-dot" + (stepIndex === 0 ? " is-active" : "");
+        singleDot.addEventListener("click", () => renderTargetSlide(stepIndex));
+        heroDotsContainer.appendChild(singleDot);
+      });
+
+      const allDots = heroDotsContainer.querySelectorAll(".hero-dot");
+
+      function renderTargetSlide(targetIdx) {
+        heroSlides[activeSlideIndex].classList.remove("is-active");
+        allDots[activeSlideIndex].classList.remove("is-active");
+        activeSlideIndex = targetIdx;
+        heroSlides[activeSlideIndex].classList.add("is-active");
+        allDots[activeSlideIndex].classList.add("is-active");
+        kickstartTimerCycle();
+      }
+
+      function advanceSequence() {
+        let progressiveIndex = (activeSlideIndex + 1) % heroSlides.length;
+        renderTargetSlide(progressiveIndex);
+      }
+
+      function kickstartTimerCycle() {
+        clearInterval(sliderAutoTimer);
+        sliderAutoTimer = setInterval(advanceSequence, 6500);
+      }
+      kickstartTimerCycle();
+
+      /* --- M8: REVEAL INTERSECTION OBSERVER --- */
+      const headerBar = document.getElementById("header");
+      const handleScrollThrottling = () =>
+        headerBar.classList.toggle("is-scrolled", window.scrollY > 40);
+      window.addEventListener("scroll", handleScrollThrottling, {
+        passive: true,
+      });
+      handleScrollThrottling();
+
+      const elementObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+
+              const scrambleHeading =
+                entry.target.querySelector("[data-scramble]");
+              if (
+                scrambleHeading &&
+                !scrambleHeading.classList.contains("scrambled")
+              ) {
+                scrambleHeading.classList.add("scrambled");
+                const scrambler = new TextScrambler(scrambleHeading);
+                scrambler.setText(scrambleHeading.innerText);
+              }
+
+              const staticNumbers = entry.target.querySelectorAll(".num");
+              staticNumbers.forEach((numberElement) => {
+                if (!numberElement.classList.contains("counted")) {
+                  numberElement.classList.add("counted");
+                  runMetricIncrementation(numberElement);
+                }
+              });
+
+              elementObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05 },
+      );
+
+      document
+        .querySelectorAll(".reveal, section")
+        .forEach((targetItem) => elementObserver.observe(targetItem));
+
+      /* --- M9: DATA ENGINE NEWS CONSTRUCTOR --- */
+      const corporateNewsStream = [
+        {
+          title:
+            "Caldera Structural Formulations pass structural certification limits",
+          date: "2026-06-02",
+          category: "Technical Data",
+          excerpt:
+            "Testing logs evaluate rapid-setting cement matrices within reinforced modular infrastructure projects.",
+        },
+        {
+          title:
+            "Core thermal treatment optimization updates validated globally",
+          date: "2026-05-14",
+          category: "Operations",
+          excerpt:
+            "Alternative bio-mass array processing systems break efficiency records across target kilns.",
+        },
+      ];
+
+      const newsGridWrapper = document.getElementById("news-grid");
+      const isoDateToReadable = (isoString) =>
+        new Date(isoString).toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+      const escapeSanitize = (rawStr) =>
+        rawStr.replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+
+      newsGridWrapper.innerHTML = corporateNewsStream
+        .map(
+          (articleItem) => `
+      <article class="article" style="background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(4px);">
+        <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-family:var(--mono); margin-bottom:0.5rem;">
+          <span class="a-cat" style="color:#FFFFFF; background:var(--kiln); padding:0.1rem 0.4rem;">${escapeSanitize(articleItem.category)}</span>
+          <time datetime="${articleItem.date}" style="color:#FFFFFF;">${isoDateToReadable(articleItem.date)}</time>
+        </div>
+        <h3 style="color:#FFFFFF;">${escapeSanitize(articleItem.title)}</h3>
+        <p style="color:rgba(255,255,255,0.8); font-size:0.92rem;">${escapeSanitize(articleItem.excerpt)}</p>
+      </article>`,
+        )
+        .join("");
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
